@@ -304,12 +304,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--brand-subtle);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       color: var(--brand-dark);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
     }
 
@@ -431,7 +431,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
-    /* ส่วนแสดงกราฟและการวิเคราะห์ */
+    /* ส่วนแสดงกราฟ */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -569,7 +569,7 @@
       background: #e6f9f0;
     }
 
-    /* ป๊อปอัปแก้ไขข้อมูล (Modal Dialog) */
+    /* ป๊อปอัปแก้ไขข้อมูล */
     dialog {
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -627,7 +627,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* หน้าล็อกอิน */
+    /* หน้าต่างเข้าสู่ระบบ (Login Gate) */
     #gate {
       position: fixed;
       inset: 0;
@@ -671,8 +671,14 @@
     }
 
     .login label {
-      margin-top: 16px;
+      margin-top: 18px;
       color: var(--ink-secondary);
+    }
+
+    .login input {
+      margin-top: 6px;
+      font-size: 15px;
+      letter-spacing: 0.5px;
     }
 
     .login button {
@@ -683,7 +689,7 @@
     }
 
     .login-local-bar {
-      margin-top: 14px;
+      margin-top: 16px;
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       display: flex;
@@ -703,7 +709,7 @@
       display: none;
     }
 
-    /* Responsive ปรับตามขนาดหน้าจอ */
+    /* Responsive */
     @media (max-width: 1100px) {
       .cards {
         grid-template-columns: repeat(2, 1fr);
@@ -766,7 +772,7 @@
       }
     }
 
-    /* รูปแบบการพิมพ์รายงาน One-Page (A4 Landscape) */
+    /* One-Page Print (A4 Landscape) */
     @media print {
       @page {
         size: A4 landscape;
@@ -821,22 +827,19 @@
   </style>
 </head>
 <body>
-  <!-- หน้าต่างเข้าสู่ระบบ (Login Gate) -->
+  <!-- หน้าต่างเข้าสู่ระบบ (Login Gate): ใช้รหัสพนักงานในการดำเนินการ -->
   <section id="gate">
     <form id="loginForm" class="login">
       <div class="login-badge">✦ ระบบรายงาน ภาค 6 นครศรีธรรมราช</div>
       <h2>เข้าสู่ระบบ</h2>
-      <p class="muted">รายชื่อเรื้อรัง ระยะ 3 ภาค 6 · รองรับ GitHub Pages และ Local Desktop</p>
+      <p class="muted">ระบุรหัสพนักงานเพื่อเข้าใช้งานและบันทึกผลการดำเนินงาน</p>
       <label>รหัสพนักงาน
-        <input id="userId" required autocomplete="username" placeholder="ระบุรหัสพนักงาน">
-      </label>
-      <label>รหัสผ่าน
-        <input id="password" type="password" required autocomplete="current-password" placeholder="ระบุรหัสผ่าน">
+        <input id="userId" required autocomplete="username" placeholder="ระบุรหัสพนักงาน เช่น 12345">
       </label>
       <button type="submit" class="primary">เข้าสู่ระบบ (ออนไลน์ API)</button>
       <p id="loginError" class="loginError" role="alert"></p>
       <div class="login-local-bar">
-        <button type="button" id="localModeBtn" class="soft">เปิดใช้งานโหมด Local Desktop / นำเข้าไฟล์ Excel / CSV</button>
+        <button type="button" id="localModeBtn" class="soft">เข้าใช้งานโหมด Local Desktop (ออฟไลน์ / นำเข้าไฟล์)</button>
       </div>
     </form>
   </section>
@@ -872,7 +875,7 @@
       </div>
 
       <div class="side-note">
-        AW แสดงวันที่ พ.ศ. และแก้ไขด้วยปฏิทิน · Session 8 ชั่วโมง / ไม่ใช้งาน 30 นาที · รองรับทั้ง GitHub Pages (HTTPS) และ Local Desktop
+        AW แสดงวันที่ พ.ศ. และแก้ไขด้วยปฏิทิน · ยืนยันสิทธิ์ด้วยรหัสพนักงาน · Session 8 ชั่วโมง / ไม่ใช้งาน 30 นาที
       </div>
     </aside>
 
@@ -1238,7 +1241,7 @@
             finish(ev.data.payload?.ok ? null : Error(ev.data.payload?.error || 'API error'), ev.data.payload);
           }
           window.addEventListener('message', receive);
-          timer = setTimeout(() => finish(Error('หมดเวลารอ API')), 30000);
+          timer = setTimeout(() => finish(Error('หมดเวลารอ API (กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต)')), 30000);
           document.body.append(frame, form);
           form.submit();
         });
@@ -1276,7 +1279,7 @@
         render();
         $('app').hidden = true;
         $('gate').hidden = false;
-        $('password').value = '';
+        $('userId').value = '';
         $('loginError').textContent = message || '';
       }
 
@@ -1356,36 +1359,40 @@
         }
       };
 
-      // เข้าสู่ระบบออนไลน์
+      // เข้าสู่ระบบออนไลน์ด้วยรหัสพนักงาน
       $('loginForm').onsubmit = async e => {
         e.preventDefault();
+        const empId = $('userId').value.trim();
+        if (!empId) return;
+
         const btn = e.target.querySelector('button[type="submit"]');
         btn.disabled = true;
-        $('loginError').textContent = 'กำลังตรวจสอบ...';
+        $('loginError').textContent = 'กำลังตรวจสอบรหัสพนักงาน...';
         try {
-          const d = await requestPost('login', { userId: $('userId').value.trim(), password: $('password').value });
+          // ส่งรหัสพนักงานเพื่อยืนยันสิทธิ์
+          const d = await requestPost('login', { userId: empId });
           isLocalMode = false;
           token = d.token;
           user = d.userId;
           expires = d.expiresAt;
           last = Date.now();
-          $('who').textContent = 'ผู้ใช้ ' + user;
-          $('password').value = '';
+          $('who').textContent = 'พนักงาน: ' + user;
           $('gate').hidden = true;
           $('app').hidden = false;
           await refresh();
         } catch (err) {
-          $('loginError').textContent = err.message;
+          $('loginError').textContent = err.message || 'รหัสพนักงานไม่ถูกต้อง';
         } finally {
           btn.disabled = false;
         }
       };
 
-      // เข้าสู่โหมด Local Desktop
+      // เข้าสู่โหมด Local Desktop ด้วยรหัสพนักงาน
       $('localModeBtn').onclick = () => {
+        const empId = $('userId').value.trim() || 'Local Staff';
         isLocalMode = true;
         token = 'LOCAL_SESSION';
-        user = $('userId').value.trim() || 'Local User';
+        user = empId;
         expires = Date.now() + 8 * 3600 * 1000;
         last = Date.now();
         config = { writeEnabled: true };
@@ -1405,12 +1412,12 @@
           headers[49] = 'สาเหตุที่ไม่ได้';
           headers[50] = 'พนักงาน';
         }
-        $('who').textContent = 'ผู้ใช้ ' + user + ' (Local)';
+        $('who').textContent = 'พนักงาน: ' + user + ' (Local)';
         $('loginError').textContent = '';
         $('gate').hidden = true;
         $('app').hidden = false;
         render();
-        status('เข้าสู่โหมด Local Desktop สำเร็จ · กดปุ่ม "📂 นำเข้าไฟล์ Excel / CSV (Local)" เพื่อโหลดไฟล์ข้อมูล');
+        status('เข้าสู่โหมด Local Desktop สำเร็จ (พนักงาน: ' + user + ') · กดปุ่ม "📂 นำเข้าไฟล์ Excel / CSV (Local)" เพื่อโหลดไฟล์ข้อมูล');
       };
 
       // ฟังก์ชันแปลงไฟล์ CSV
@@ -1516,7 +1523,7 @@
         }
       };
 
-      // จับเวลาการหมดอายุของ Session
+      // ตรวจสอบอายุ Session
       ['pointerdown', 'keydown'].forEach(k => document.addEventListener(k, () => last = Date.now()));
       setInterval(() => {
         if (token && (Date.now() >= expires || Date.now() - last > 30 * 60000)) {
